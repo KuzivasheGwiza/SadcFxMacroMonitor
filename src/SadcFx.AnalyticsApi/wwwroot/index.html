@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0e14">
+  <title>Market overview · SADC FX Monitor</title>
+  <link rel="icon" href="/mark.svg?v=2">
+  <link rel="stylesheet" href="/style.css?v=3">
+  <script type="module" src="/app.js?v=3"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <button id="menu" data-action="menu" class="icon" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"></button>
+      <a href="#overview" class="brand" aria-label="SADC FX overview"><img src="/mark.svg?v=2" alt="">SADC<span>FX</span></a>
+      <nav aria-label="Main navigation" id="nav"></nav>
+      <div class="grow"></div>
+      <a id="connection" href="#health" title="View pipeline health">Connecting</a>
+      <button class="icon" id="refresh" data-action="refresh" title="Refresh warehouse data" aria-label="Refresh warehouse data"></button>
+      <button class="icon" id="help" data-action="guide" aria-label="Methodology" title="Methodology"></button>
+    </div>
+  </header>
+  <button class="scrim" data-action="menu" aria-label="Close navigation"></button>
+  <main class="wrap" id="main" aria-live="polite"><p>Loading market data…</p></main>
+  <footer class="wrap"><span>SADC FX Monitor</span><a href="/scalar/v1" target="_blank" rel="noopener">API reference</a><button data-action="guide">Methodology</button></footer>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>

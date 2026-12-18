@@ -1,0 +1,61 @@
+-- Run in DAX Query View, then use Update model with changes.
+-- Create the disconnected numeric parameters first (see setup guide).
+DEFINE
+    MEASURE FactDailyFxRates[Last FX Date Key] =
+        IF ( HASONEVALUE ( DimCurrencyPair[PairCode] ), MAX ( FactDailyFxRates[DateKey] ) )
+
+    MEASURE FactDailyFxRates[Latest Spot Rate] =
+        VAR K = [Last FX Date Key]
+        RETURN IF ( NOT ISBLANK ( K ), CALCULATE ( MAX ( FactDailyFxRates[SpotRate] ), FactDailyFxRates[DateKey] = K ) )
+
+    MEASURE FactDailyFxRates[Prior 30D Spot Rate] =
+        VAR K = [Last FX Date Key]
+        VAR AnchorDate = LOOKUPVALUE ( DimDate[FullDate], DimDate[DateKey], K )
+        RETURN IF ( NOT ISBLANK ( K ),
+            CALCULATE ( [Latest Spot Rate], FILTER ( ALL ( DimDate ), DimDate[FullDate] <= AnchorDate - 30 ) ) )
+
+    MEASURE FactDailyFxRates[30D Spot Change %] =
+        DIVIDE ( [Latest Spot Rate] - [Prior 30D Spot Rate], [Prior 30D Spot Rate] )
+
+    MEASURE FactDailyFxRates[YTD Average Rate] =
+        VAR K = [Last FX Date Key]
+        VAR AnchorDate = LOOKUPVALUE ( DimDate[FullDate], DimDate[DateKey], K )
+        RETURN IF ( NOT ISBLANK ( K ), CALCULATE ( AVERAGE ( FactDailyFxRates[SpotRate] ),
+            FILTER ( ALL ( DimDate ), DimDate[Year] = YEAR ( AnchorDate ) && DimDate[FullDate] <= AnchorDate ) ) )
+
+    MEASURE FactDailyFxRates[Current Annualized Volatility %] =
+        VAR K = [Last FX Date Key]
+        RETURN IF ( NOT ISBLANK ( K ), CALCULATE ( MAX ( FactDailyFxRates[AnnualizedVolatilityPct] ), FactDailyFxRates[DateKey] = K ) )
+
+    MEASURE FactDailyFxRates[Volatility Risk Regime] =
+        VAR V = [Current Annualized Volatility %]
+        RETURN SWITCH ( TRUE (), ISBLANK ( V ), BLANK (), V > 20, "Extreme Risk", V >= 14, "High Volatility", V >= 8, "Moderate", "Low / Pegged" )
+
+    MEASURE FactDailyFxRates[Bollinger Breakout Signal] =
+        VAR K = [Last FX Date Key]
+        VAR Spot = [Latest Spot Rate]
+        VAR HiBand = CALCULATE ( MAX ( FactDailyFxRates[BollingerUpper20d] ), FactDailyFxRates[DateKey] = K )
+        VAR LoBand = CALCULATE ( MAX ( FactDailyFxRates[BollingerLower20d] ), FactDailyFxRates[DateKey] = K )
+        RETURN SWITCH ( TRUE (), ISBLANK ( Spot ), BLANK (), Spot > HiBand, "Above Upper Band", Spot < LoBand, "Below Lower Band", "Within Bands" )
+
+    MEASURE FactDailyFxRates[Invoice ZAR] =
+        SELECTEDVALUE ( 'Invoice Exposure (ZAR Millions)'[Invoice Exposure (ZAR Millions)], 10 ) * 1000000
+
+    MEASURE FactDailyFxRates[Unhedged Foreign Liability] =
+        [Invoice ZAR] * DIVIDE ( [Prior 30D Spot Rate], [Latest Spot Rate] )
+
+    MEASURE FactDailyFxRates[Hedged Settlement Cost (ZAR)] =
+        VAR Premium = SELECTEDVALUE ( 'Forward Cover Cost %'[Forward Cover Cost %], 2 )
+        RETURN IF ( NOT ISBLANK ( [Prior 30D Spot Rate] ), [Invoice ZAR] * ( 1 + Premium / 100 ) )
+
+    MEASURE FactDailyFxRates[Net Hedging Gain or Loss (ZAR)] =
+        [Unhedged Foreign Liability] - [Hedged Settlement Cost (ZAR)]
+
+    MEASURE FactMacroIndicators[Latest Indicator Value] =
+        VAR Y = MAX ( FactMacroIndicators[CalendarYear] )
+        RETURN IF ( HASONEVALUE ( DimCountry[Iso3Code] ) && HASONEVALUE ( DimMacroIndicator[WorldBankCode] ),
+            CALCULATE ( MAX ( FactMacroIndicators[IndicatorValue] ), FactMacroIndicators[CalendarYear] = Y ) )
+
+EVALUATE
+    SUMMARIZECOLUMNS ( DimCurrencyPair[PairCode], "Spot", [Latest Spot Rate],
+        "Risk", [Volatility Risk Regime], "Gain or loss ZAR", [Net Hedging Gain or Loss (ZAR)] )
