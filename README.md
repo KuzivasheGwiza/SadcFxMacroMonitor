@@ -1,5 +1,7 @@
 # SADC FX Volatility & Macroeconomic Trade Monitor
 
+[![Warehouse CI](https://github.com/KuzivasheGwiza/SadcFxMacroMonitor/actions/workflows/ci.yml/badge.svg)](https://github.com/KuzivasheGwiza/SadcFxMacroMonitor/actions/workflows/ci.yml)
+
 How much would a currency movement have changed the cost of a supplier invoice? This dashboard compares historical settlements with a 30-day forward cover scenario, tracks five ZAR currency pairs and displays macroeconomic indicators for Southern African economies.
 
 A **.NET 10 ETL worker** loads public data into a **SQL Server 2022 star schema**. You can explore the results in the browser, export a CSV or connect Power BI.
@@ -85,7 +87,9 @@ curl http://localhost:8080/api/v1/etl/status
 
 ## Development and tests
 
-.NET 10 SDK and a running Docker engine are required. Tests start an isolated SQL Server 2022 container.
+.NET 10 SDK and a running Docker engine are required. Tests start an isolated SQL Server 2022 container. [Replay and quarantine tests](tests/SadcFx.Integration.Tests/EtlQuarantineTests.cs) check that corrected rates replace old values and rejected batches leave the last accepted date intact.
+
+Run `bash scripts/smoke-compose.sh` with Docker Compose, OpenSSL, curl and jq for an independent stack check. It builds both images, starts a disposable SQL Server instance and checks that the API can read all five seeded pairs. It removes its own project and volume on exit. External market feeds can be offline during the check.
 
 ```bash
 dotnet restore

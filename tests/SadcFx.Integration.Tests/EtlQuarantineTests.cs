@@ -35,4 +35,30 @@ public sealed class EtlQuarantineTests(DatabaseFixture fixture)
             "SELECT RowsProcessed,LastIngestedDate,Status FROM dbo.EtlWatermarks WHERE PipelineName=@pipeline", new { pipeline });
         Assert.Equal((1, new DateTime(2025, 5, 10), "Quarantined"), mark);
     }
+
+    [Fact]
+    public async Task Corrections_keep_one_row_and_rejected_batches_do_not_advance_the_watermark()
+    {
+        await using var db = new SqlConnection(fixture.ConnectionString);
+        await db.OpenAsync();
+        const string pipeline = "FRANKFURTER_FX";
+        var today = new DateOnly(2025, 8, 12);
+        FxRate Rate(int offset, decimal spot) =>
+            new("ZAR/BWP", "ZAR", "BWP", today.AddDays(offset), spot, pipeline);
+
+        await WarehouseLoader.LoadFxAsync(db, pipeline, [Rate(-1, 0.74m)], today, CancellationToken.None);
+        await WarehouseLoader.LoadFxAsync(db, pipeline, [Rate(-1, 0.75m)], today, CancellationToken.None);
+        await WarehouseLoader.LoadFxAsync(db, pipeline, [Rate(0, 0m), Rate(1, 0.8m)], today, CancellationToken.None);
+
+        var corrected = await db.QuerySingleAsync<decimal>("""
+            SELECT f.SpotRate FROM dbo.FactDailyFxRates f
+            JOIN dbo.DimCurrencyPair p ON p.CurrencyPairKey = f.CurrencyPairKey
+            WHERE p.PairCode = 'ZAR/BWP' AND f.DateKey BETWEEN 20250811 AND 20250813
+            """);
+        Assert.Equal(0.75m, corrected);
+        var mark = await db.QuerySingleAsync<(int Count, DateTime Last, string Status)>(
+            "SELECT RowsProcessed, LastIngestedDate, Status FROM dbo.EtlWatermarks WHERE PipelineName = @pipeline",
+            new { pipeline });
+        Assert.Equal((0, new DateTime(2025, 8, 11), "Quarantined"), mark);
+    }
 }
