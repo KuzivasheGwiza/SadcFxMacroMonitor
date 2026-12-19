@@ -1,0 +1,537 @@
+{
+  "name": "SadcFX",
+  "compatibilityLevel": 1550,
+  "model": {
+    "culture": "en-ZA",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-ZA",
+    "tables": [
+      {
+        "name": "DimCurrencyPair",
+        "columns": [
+          {
+            "name": "CurrencyPairKey",
+            "dataType": "int64",
+            "sourceColumn": "CurrencyPairKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "PairCode",
+            "dataType": "string",
+            "sourceColumn": "PairCode",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CorridorName",
+            "dataType": "string",
+            "sourceColumn": "CorridorName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonetaryRegime",
+            "dataType": "string",
+            "sourceColumn": "MonetaryRegime",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PolicyInterestRatePct",
+            "dataType": "double",
+            "sourceColumn": "PolicyInterestRatePct",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCurrencyPair",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(\"localhost,1433\", \"SadcFxMacroDwh\"),",
+                "    Rows = Source{[Schema=\"dbo\", Item=\"DimCurrencyPair\"]}[Data]",
+                "in",
+                "    Rows"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "sourceColumn": "DateKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "FullDate",
+            "dataType": "dateTime",
+            "sourceColumn": "FullDate",
+            "summarizeBy": "none",
+            "formatString": "dd MMM yyyy",
+            "isKey": true
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonthName",
+            "dataType": "string",
+            "sourceColumn": "MonthName",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(\"localhost,1433\", \"SadcFxMacroDwh\"),",
+                "    Rows = Source{[Schema=\"dbo\", Item=\"DimDate\"]}[Data]",
+                "in",
+                "    Rows"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "DimCountry",
+        "columns": [
+          {
+            "name": "CountryKey",
+            "dataType": "int64",
+            "sourceColumn": "CountryKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Iso3Code",
+            "dataType": "string",
+            "sourceColumn": "Iso3Code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CountryName",
+            "dataType": "string",
+            "sourceColumn": "CountryName",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCountry",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(\"localhost,1433\", \"SadcFxMacroDwh\"),",
+                "    Rows = Source{[Schema=\"dbo\", Item=\"DimCountry\"]}[Data]",
+                "in",
+                "    Rows"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimMacroIndicator",
+        "columns": [
+          {
+            "name": "IndicatorKey",
+            "dataType": "int64",
+            "sourceColumn": "IndicatorKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "WorldBankCode",
+            "dataType": "string",
+            "sourceColumn": "WorldBankCode",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IndicatorName",
+            "dataType": "string",
+            "sourceColumn": "IndicatorName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "UnitOfMeasure",
+            "dataType": "string",
+            "sourceColumn": "UnitOfMeasure",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimMacroIndicator",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(\"localhost,1433\", \"SadcFxMacroDwh\"),",
+                "    Rows = Source{[Schema=\"dbo\", Item=\"DimMacroIndicator\"]}[Data]",
+                "in",
+                "    Rows"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactDailyFxRates",
+        "columns": [
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "sourceColumn": "DateKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "CurrencyPairKey",
+            "dataType": "int64",
+            "sourceColumn": "CurrencyPairKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "SpotRate",
+            "dataType": "double",
+            "sourceColumn": "SpotRate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Rolling30DayAvg",
+            "dataType": "double",
+            "sourceColumn": "Rolling30DayAvg",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "BollingerUpper20d",
+            "dataType": "double",
+            "sourceColumn": "BollingerUpper20d",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "BollingerLower20d",
+            "dataType": "double",
+            "sourceColumn": "BollingerLower20d",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AnnualizedVolatilityPct",
+            "dataType": "double",
+            "sourceColumn": "AnnualizedVolatilityPct",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactDailyFxRates",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(\"localhost,1433\", \"SadcFxMacroDwh\"),",
+                "    Rows = Source{[Schema=\"dbo\", Item=\"FactDailyFxRates\"]}[Data]",
+                "in",
+                "    Rows"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Last FX Date Key",
+            "expression": [
+              "IF ( HASONEVALUE ( DimCurrencyPair[PairCode] ), MAX ( FactDailyFxRates[DateKey] ) )"
+            ]
+          },
+          {
+            "name": "Latest Spot Rate",
+            "expression": [
+              "VAR K = [Last FX Date Key]",
+              "        RETURN IF ( NOT ISBLANK ( K ), CALCULATE ( MAX ( FactDailyFxRates[SpotRate] ), FactDailyFxRates[DateKey] = K ) )"
+            ],
+            "formatString": "0.000000"
+          },
+          {
+            "name": "Prior 30D Spot Rate",
+            "expression": [
+              "VAR K = [Last FX Date Key]",
+              "        VAR AnchorDate = LOOKUPVALUE ( DimDate[FullDate], DimDate[DateKey], K )",
+              "        RETURN IF ( NOT ISBLANK ( K ),",
+              "            CALCULATE ( [Latest Spot Rate], FILTER ( ALL ( DimDate ), DimDate[FullDate] <= AnchorDate - 30 ) ) )"
+            ],
+            "formatString": "0.000000"
+          },
+          {
+            "name": "30D Spot Change %",
+            "expression": [
+              "DIVIDE ( [Latest Spot Rate] - [Prior 30D Spot Rate], [Prior 30D Spot Rate] )"
+            ],
+            "formatString": "0.00%;(0.00%);0.00%"
+          },
+          {
+            "name": "YTD Average Rate",
+            "expression": [
+              "VAR K = [Last FX Date Key]",
+              "        VAR AnchorDate = LOOKUPVALUE ( DimDate[FullDate], DimDate[DateKey], K )",
+              "        RETURN IF ( NOT ISBLANK ( K ), CALCULATE ( AVERAGE ( FactDailyFxRates[SpotRate] ),",
+              "            FILTER ( ALL ( DimDate ), DimDate[Year] = YEAR ( AnchorDate ) && DimDate[FullDate] <= AnchorDate ) ) )"
+            ],
+            "formatString": "0.000000"
+          },
+          {
+            "name": "Current Annualized Volatility %",
+            "expression": [
+              "VAR K = [Last FX Date Key]",
+              "        RETURN IF ( NOT ISBLANK ( K ), CALCULATE ( MAX ( FactDailyFxRates[AnnualizedVolatilityPct] ), FactDailyFxRates[DateKey] = K ) )"
+            ],
+            "formatString": "0.00\"%\""
+          },
+          {
+            "name": "Volatility Risk Regime",
+            "expression": [
+              "VAR V = [Current Annualized Volatility %]",
+              "        RETURN SWITCH ( TRUE (), ISBLANK ( V ), BLANK (), V > 20, \"Extreme Risk\", V >= 14, \"High Volatility\", V >= 8, \"Moderate\", \"Low / Pegged\" )"
+            ]
+          },
+          {
+            "name": "Bollinger Breakout Signal",
+            "expression": [
+              "VAR K = [Last FX Date Key]",
+              "        VAR Spot = [Latest Spot Rate]",
+              "        VAR HiBand = CALCULATE ( MAX ( FactDailyFxRates[BollingerUpper20d] ), FactDailyFxRates[DateKey] = K )",
+              "        VAR LoBand = CALCULATE ( MAX ( FactDailyFxRates[BollingerLower20d] ), FactDailyFxRates[DateKey] = K )",
+              "        RETURN SWITCH ( TRUE (), ISBLANK ( Spot ) || ISBLANK ( HiBand ) || ISBLANK ( LoBand ), BLANK (), Spot > HiBand, \"Above Upper Band\", Spot < LoBand, \"Below Lower Band\", \"Within Bands\" )"
+            ]
+          },
+          {
+            "name": "Invoice ZAR",
+            "expression": [
+              "SELECTEDVALUE ( 'Invoice Exposure (ZAR Millions)'[Invoice Exposure (ZAR Millions)], 10 ) * 1000000"
+            ],
+            "formatString": "\"R \"#,##0;(\"R \"#,##0);\"R 0\""
+          },
+          {
+            "name": "Unhedged Foreign Liability",
+            "expression": [
+              "[Invoice ZAR] * DIVIDE ( [Prior 30D Spot Rate], [Latest Spot Rate] )"
+            ],
+            "formatString": "\"R \"#,##0;(\"R \"#,##0);\"R 0\""
+          },
+          {
+            "name": "Hedged Settlement Cost (ZAR)",
+            "expression": [
+              "VAR Premium = SELECTEDVALUE ( 'Forward Cover Cost %'[Forward Cover Cost %], 2 )",
+              "        RETURN IF ( NOT ISBLANK ( [Prior 30D Spot Rate] ), [Invoice ZAR] * ( 1 + Premium / 100 ) )"
+            ],
+            "formatString": "\"R \"#,##0;(\"R \"#,##0);\"R 0\""
+          },
+          {
+            "name": "Net Hedging Gain or Loss (ZAR)",
+            "expression": [
+              "[Unhedged Foreign Liability] - [Hedged Settlement Cost (ZAR)]"
+            ],
+            "formatString": "\"R \"#,##0;(\"R \"#,##0);\"R 0\""
+          },
+          {
+            "name": "Upper band",
+            "expression": [
+              "VAR K = [Last FX Date Key]",
+              "RETURN IF ( NOT ISBLANK ( K ), CALCULATE ( MAX ( FactDailyFxRates[BollingerUpper20d] ), FactDailyFxRates[DateKey] = K ) )"
+            ],
+            "formatString": "0.000000"
+          },
+          {
+            "name": "Lower band",
+            "expression": [
+              "VAR K = [Last FX Date Key]",
+              "RETURN IF ( NOT ISBLANK ( K ), CALCULATE ( MAX ( FactDailyFxRates[BollingerLower20d] ), FactDailyFxRates[DateKey] = K ) )"
+            ],
+            "formatString": "0.000000"
+          },
+          {
+            "name": "30D average",
+            "expression": [
+              "VAR K = [Last FX Date Key]",
+              "RETURN IF ( NOT ISBLANK ( K ), CALCULATE ( MAX ( FactDailyFxRates[Rolling30DayAvg] ), FactDailyFxRates[DateKey] = K ) )"
+            ],
+            "formatString": "0.000000"
+          }
+        ]
+      },
+      {
+        "name": "FactMacroIndicators",
+        "columns": [
+          {
+            "name": "CountryKey",
+            "dataType": "int64",
+            "sourceColumn": "CountryKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "IndicatorKey",
+            "dataType": "int64",
+            "sourceColumn": "IndicatorKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "CalendarYear",
+            "dataType": "int64",
+            "sourceColumn": "CalendarYear",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IndicatorValue",
+            "dataType": "double",
+            "sourceColumn": "IndicatorValue",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactMacroIndicators",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(\"localhost,1433\", \"SadcFxMacroDwh\"),",
+                "    Rows = Source{[Schema=\"dbo\", Item=\"FactMacroIndicators\"]}[Data]",
+                "in",
+                "    Rows"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Latest Indicator Value",
+            "expression": [
+              "VAR Y = MAX ( FactMacroIndicators[CalendarYear] )",
+              "        RETURN IF ( HASONEVALUE ( DimCountry[Iso3Code] ) && HASONEVALUE ( DimMacroIndicator[WorldBankCode] ),",
+              "            CALCULATE ( MAX ( FactMacroIndicators[IndicatorValue] ), FactMacroIndicators[CalendarYear] = Y ) )"
+            ],
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "Observation year",
+            "expression": [
+              "MAX ( FactMacroIndicators[CalendarYear] )"
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "Selected indicator",
+            "expression": [
+              "IF ( HASONEVALUE ( DimMacroIndicator[WorldBankCode] ), [Latest Indicator Value] )"
+            ],
+            "formatString": "#,##0.00"
+          }
+        ]
+      },
+      {
+        "name": "Invoice Exposure (ZAR Millions)",
+        "columns": [
+          {
+            "name": "Invoice Exposure (ZAR Millions)",
+            "dataType": "int64",
+            "sourceColumn": "Invoice Exposure (ZAR Millions)",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Invoice Exposure (ZAR Millions)",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "Table.FromColumns({{0..1000}}, type table [#\"Invoice Exposure (ZAR Millions)\" = number])"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Forward Cover Cost %",
+        "columns": [
+          {
+            "name": "Forward Cover Cost %",
+            "dataType": "double",
+            "sourceColumn": "Forward Cover Cost %",
+            "summarizeBy": "none",
+            "formatString": "0.0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Forward Cover Cost %",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "Table.FromColumns({List.Transform({0..200}, each _ / 10)}, type table [#\"Forward Cover Cost %\" = number])"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "93dce4bd-09aa-5c66-92b2-83ef495d7485",
+        "fromTable": "FactDailyFxRates",
+        "fromColumn": "DateKey",
+        "toTable": "DimDate",
+        "toColumn": "DateKey",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "9d9d507a-631e-55a3-bd7b-9cc599a5c0ee",
+        "fromTable": "FactDailyFxRates",
+        "fromColumn": "CurrencyPairKey",
+        "toTable": "DimCurrencyPair",
+        "toColumn": "CurrencyPairKey",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "b59f6a39-0d15-57d2-be89-0b5543ea5518",
+        "fromTable": "FactMacroIndicators",
+        "fromColumn": "CountryKey",
+        "toTable": "DimCountry",
+        "toColumn": "CountryKey",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "e2f9a248-d49f-56ab-9ddb-da45e3f69d57",
+        "fromTable": "FactMacroIndicators",
+        "fromColumn": "IndicatorKey",
+        "toTable": "DimMacroIndicator",
+        "toColumn": "IndicatorKey",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ]
+  }
+}

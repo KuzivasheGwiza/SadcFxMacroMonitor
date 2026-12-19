@@ -1,0 +1,119 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "8cb2409616c818669c6c",
+  "position": {
+    "x": 20,
+    "y": 370,
+    "width": 1320,
+    "height": 395,
+    "z": 4000,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "FullDate"
+                }
+              },
+              "queryRef": "DimDate.FullDate",
+              "nativeQueryRef": "FullDate"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDailyFxRates"
+                    }
+                  },
+                  "Property": "Latest Spot Rate"
+                }
+              },
+              "queryRef": "FactDailyFxRates.Latest Spot Rate",
+              "nativeQueryRef": "Latest Spot Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDailyFxRates"
+                    }
+                  },
+                  "Property": "Upper band"
+                }
+              },
+              "queryRef": "FactDailyFxRates.Upper band",
+              "nativeQueryRef": "Upper band"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDailyFxRates"
+                    }
+                  },
+                  "Property": "Lower band"
+                }
+              },
+              "queryRef": "FactDailyFxRates.Lower band",
+              "nativeQueryRef": "Lower band"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Daily spot and 20-day Bollinger bands  |  Select one pair above'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

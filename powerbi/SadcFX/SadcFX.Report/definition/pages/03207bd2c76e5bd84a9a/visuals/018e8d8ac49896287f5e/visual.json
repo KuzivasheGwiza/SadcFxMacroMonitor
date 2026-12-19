@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "018e8d8ac49896287f5e",
+  "position": {
+    "x": 720,
+    "y": 135,
+    "width": 620,
+    "height": 625,
+    "z": 4000,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCountry"
+                    }
+                  },
+                  "Property": "CountryName"
+                }
+              },
+              "queryRef": "DimCountry.CountryName",
+              "nativeQueryRef": "CountryName"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimMacroIndicator"
+                    }
+                  },
+                  "Property": "IndicatorName"
+                }
+              },
+              "queryRef": "DimMacroIndicator.IndicatorName",
+              "nativeQueryRef": "IndicatorName"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimMacroIndicator"
+                    }
+                  },
+                  "Property": "UnitOfMeasure"
+                }
+              },
+              "queryRef": "DimMacroIndicator.UnitOfMeasure",
+              "nativeQueryRef": "UnitOfMeasure"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMacroIndicators"
+                    }
+                  },
+                  "Property": "Observation year"
+                }
+              },
+              "queryRef": "FactMacroIndicators.Observation year",
+              "nativeQueryRef": "Observation year"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMacroIndicators"
+                    }
+                  },
+                  "Property": "Latest Indicator Value"
+                }
+              },
+              "queryRef": "FactMacroIndicators.Latest Indicator Value",
+              "nativeQueryRef": "Latest Indicator Value"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Observation years and units'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

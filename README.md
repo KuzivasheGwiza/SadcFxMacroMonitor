@@ -4,6 +4,18 @@ How much would a currency movement have changed the cost of a supplier invoice? 
 
 A **.NET 10 ETL worker** loads public data into a **SQL Server 2022 star schema**. You can explore the results in the browser, export a CSV or connect Power BI.
 
+[Explore the Power BI project](#power-bi) · [See the hedge simulator](docs/images/hedge.png) · [Run locally](#quickstart)
+
+## Dashboard preview
+
+These screenshots use the web application with **synthetic rates** supplied through a local mock API. The numbers illustrate the workflow and do not represent historical market data.
+
+![Market overview showing a six-month ZAR/USD chart with a moving average, five pairs and volatility from sample rates](docs/images/overview.png)
+
+[Inspect the FX analytics screen](docs/images/fx.png) · [Compare settlement costs](docs/images/hedge.png)
+
+In the [sample invoice](docs/images/hedge.png), forward cover at 2% would have cost about **R48,209 more** than settling at the simulated spot rate. The simulator shows both costs so you can check the difference.
+
 ## Follow a rate through the pipeline
 
 1. The [scheduled worker](src/SadcFx.EtlWorker/Workers/FxMacroEtlWorker.cs) fetches observations every six hours and rereads recent dates to capture corrections.
@@ -85,7 +97,11 @@ The SQL bootstrapper splits scripts on standalone `GO` batches and can safely re
 
 ## Power BI
 
-Follow [POWERBI_SETUP_GUIDE.md](powerbi/POWERBI_SETUP_GUIDE.md), then paste the measures from [03_PowerBI_DaxMeasures.dax](powerbi/03_PowerBI_DaxMeasures.dax). Financial definitions and lineage are documented in [architecture.md](docs/architecture.md).
+[Download the editable Power BI project (ZIP)](https://raw.githubusercontent.com/KuzivasheGwiza/SadcFxMacroMonitor/main/powerbi/SadcFX-PowerBI.zip) · [Browse the source](powerbi/SadcFX/) · [Connection guide](powerbi/SadcFX/README.md)
+
+The three pages cover exchange rates, macroeconomic indicators and the hedge simulator. The model includes 18 measures and two adjustable inputs. Extract the entire ZIP and open `SadcFX.pbip` in Power BI Desktop. Refresh it against your local SQL Server warehouse. The report definitions passed schema checks. Desktop rendering and the first database refresh remain unverified.
+
+For a manual build, see the [setup guide](powerbi/POWERBI_SETUP_GUIDE.md), [DAX measures](powerbi/03_PowerBI_DaxMeasures.dax) and [financial definitions](docs/architecture.md).
 
 ## Repository map
 
@@ -93,4 +109,4 @@ Follow [POWERBI_SETUP_GUIDE.md](powerbi/POWERBI_SETUP_GUIDE.md), then paste the 
 - `src/SadcFx.EtlWorker/`: resilient ingestion, validation, bulk loading, and scheduling.
 - `src/SadcFx.AnalyticsApi/`: parameterized Dapper read API and OpenAPI/Scalar UI.
 - `tests/SadcFx.Integration.Tests/`: Testcontainers SQL Server integration tests.
-- `powerbi/`: semantic measures and report assembly guide.
+- `powerbi/`: editable report, semantic model, measures and setup guides.

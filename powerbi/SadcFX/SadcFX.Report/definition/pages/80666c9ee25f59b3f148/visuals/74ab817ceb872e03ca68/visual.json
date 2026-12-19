@@ -1,0 +1,157 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "74ab817ceb872e03ca68",
+  "position": {
+    "x": 20,
+    "y": 135,
+    "width": 1320,
+    "height": 215,
+    "z": 3000,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCurrencyPair"
+                    }
+                  },
+                  "Property": "PairCode"
+                }
+              },
+              "queryRef": "DimCurrencyPair.PairCode",
+              "nativeQueryRef": "PairCode"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDailyFxRates"
+                    }
+                  },
+                  "Property": "Latest Spot Rate"
+                }
+              },
+              "queryRef": "FactDailyFxRates.Latest Spot Rate",
+              "nativeQueryRef": "Latest Spot Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDailyFxRates"
+                    }
+                  },
+                  "Property": "30D Spot Change %"
+                }
+              },
+              "queryRef": "FactDailyFxRates.30D Spot Change %",
+              "nativeQueryRef": "30D Spot Change %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDailyFxRates"
+                    }
+                  },
+                  "Property": "30D average"
+                }
+              },
+              "queryRef": "FactDailyFxRates.30D average",
+              "nativeQueryRef": "30D average"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDailyFxRates"
+                    }
+                  },
+                  "Property": "Current Annualized Volatility %"
+                }
+              },
+              "queryRef": "FactDailyFxRates.Current Annualized Volatility %",
+              "nativeQueryRef": "Current Annualized Volatility %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDailyFxRates"
+                    }
+                  },
+                  "Property": "Volatility Risk Regime"
+                }
+              },
+              "queryRef": "FactDailyFxRates.Volatility Risk Regime",
+              "nativeQueryRef": "Volatility Risk Regime"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDailyFxRates"
+                    }
+                  },
+                  "Property": "Bollinger Breakout Signal"
+                }
+              },
+              "queryRef": "FactDailyFxRates.Bollinger Breakout Signal",
+              "nativeQueryRef": "Bollinger Breakout Signal"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Latest values by currency pair'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

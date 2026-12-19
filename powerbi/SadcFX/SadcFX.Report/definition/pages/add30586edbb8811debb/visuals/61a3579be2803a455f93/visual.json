@@ -1,0 +1,143 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "61a3579be2803a455f93",
+  "position": {
+    "x": 20,
+    "y": 135,
+    "width": 1320,
+    "height": 220,
+    "z": 4000,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCurrencyPair"
+                    }
+                  },
+                  "Property": "PairCode"
+                }
+              },
+              "queryRef": "DimCurrencyPair.PairCode",
+              "nativeQueryRef": "PairCode"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDailyFxRates"
+                    }
+                  },
+                  "Property": "Prior 30D Spot Rate"
+                }
+              },
+              "queryRef": "FactDailyFxRates.Prior 30D Spot Rate",
+              "nativeQueryRef": "Prior 30D Spot Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDailyFxRates"
+                    }
+                  },
+                  "Property": "Latest Spot Rate"
+                }
+              },
+              "queryRef": "FactDailyFxRates.Latest Spot Rate",
+              "nativeQueryRef": "Latest Spot Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDailyFxRates"
+                    }
+                  },
+                  "Property": "Unhedged Foreign Liability"
+                }
+              },
+              "queryRef": "FactDailyFxRates.Unhedged Foreign Liability",
+              "nativeQueryRef": "Unhedged Foreign Liability"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDailyFxRates"
+                    }
+                  },
+                  "Property": "Hedged Settlement Cost (ZAR)"
+                }
+              },
+              "queryRef": "FactDailyFxRates.Hedged Settlement Cost (ZAR)",
+              "nativeQueryRef": "Hedged Settlement Cost (ZAR)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDailyFxRates"
+                    }
+                  },
+                  "Property": "Net Hedging Gain or Loss (ZAR)"
+                }
+              },
+              "queryRef": "FactDailyFxRates.Net Hedging Gain or Loss (ZAR)",
+              "nativeQueryRef": "Net Hedging Gain or Loss (ZAR)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Settlement scenarios  |  A positive difference favours forward cover'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

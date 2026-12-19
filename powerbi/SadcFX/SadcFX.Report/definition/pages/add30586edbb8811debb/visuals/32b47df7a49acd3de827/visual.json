@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "32b47df7a49acd3de827",
+  "position": {
+    "x": 20,
+    "y": 375,
+    "width": 765,
+    "height": 385,
+    "z": 5000,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCurrencyPair"
+                    }
+                  },
+                  "Property": "PairCode"
+                }
+              },
+              "queryRef": "DimCurrencyPair.PairCode",
+              "nativeQueryRef": "PairCode"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDailyFxRates"
+                    }
+                  },
+                  "Property": "Unhedged Foreign Liability"
+                }
+              },
+              "queryRef": "FactDailyFxRates.Unhedged Foreign Liability",
+              "nativeQueryRef": "Unhedged Foreign Liability"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDailyFxRates"
+                    }
+                  },
+                  "Property": "Hedged Settlement Cost (ZAR)"
+                }
+              },
+              "queryRef": "FactDailyFxRates.Hedged Settlement Cost (ZAR)",
+              "nativeQueryRef": "Hedged Settlement Cost (ZAR)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Settlement cost in rand'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
